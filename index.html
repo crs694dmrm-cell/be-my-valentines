@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Will you be my Valentine? 💘</title>
+  <meta name="description" content="A Valentine page made with love." />
+  <style>
+    :root{
+      --bg1:#fff1f5;
+      --bg2:#ffe4ea;
+      --card:#ffffffcc;
+      --text:#1f1f1f;
+      --muted:#5a5a5a;
+      --accent:#ff3b6b;
+      --accent2:#7c3aed;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      background: radial-gradient(1000px 600px at 20% 10%, var(--bg2), transparent 60%),
+                  radial-gradient(900px 600px at 80% 20%, #ffd1dc, transparent 55%),
+                  linear-gradient(180deg, var(--bg1), #ffffff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      overflow-x:hidden;
+    }
+    .wrap{width:min(820px, 100%); position:relative;}
+    .card{
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid #ffffffaa;
+      box-shadow: 0 18px 60px rgba(0,0,0,.08);
+      border-radius:24px;
+      padding:28px;
+      position:relative;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background:#fff;
+      border:1px solid #f2c6d3;
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:600;
+      color:#b3003c;
+      box-shadow:0 10px 30px rgba(255,59,107,.12);
+    }
+    h1{
+      font-size: clamp(30px, 4vw, 44px);
+      line-height:1.05;
+      margin:12px 0 10px;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      font-size:16px;
+      color:var(--muted);
+      margin-bottom:18px;
+      max-width:62ch;
+    }
+    .lovebox{
+      background:#fff;
+      border:1px solid #f2d0da;
+      border-radius:18px;
+      padding:18px;
+      margin:16px 0 18px;
+    }
+    .lovebox p{margin:0 0 12px; line-height:1.55}
+    .lovebox p:last-child{margin:0}
+    .sig{margin-top:14px; font-weight:700}
+    .buttons{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    button{
+      border:0;
+      border-radius:999px;
+      padding:14px 18px;
+      font-weight:700;
+      font-size:16px;
+      cursor:pointer;
+    }
+    .yes{
+      background: linear-gradient(90deg, var(--accent), #ff7aa2);
+      color:#fff;
+      box-shadow: 0 14px 34px rgba(255,59,107,.22);
+    }
+    .maybe{
+      background:#fff;
+      border:1px solid #f0b6c7;
+      color:#b3003c;
+    }
+    .note{font-size:13px; color:#6b6b6b; margin-top:12px}
+    .footer{margin-top:20px; font-size:13px; color:#6b6b6b}
+    .pill{
+      background:#fff;
+      border:1px solid #f2d0da;
+      padding:8px 10px;
+      border-radius:999px;
+      display:inline-block;
+      margin-right:8px;
+    }
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,.35);
+      padding:24px;
+    }
+    .modal.open{display:flex}
+    .modalCard{
+      background:#fff;
+      border-radius:22px;
+      padding:20px;
+      width:min(520px, 100%);
+    }
+    textarea{
+      width:100%;
+      border-radius:14px;
+      padding:12px;
+      border:1px solid #eee;
+      background:#fafafa;
+      resize:none;
+      margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="card">
+    <span class="badge">💌 A little note for you</span>
+
+    <h1>Brenique, will you be my Valentine? 💘</h1>
+    <p class="sub">
+      I wanted to do something meaningful — something you could open anytime and feel how special you are to me.
+    </p>
+
+    <div class="lovebox">
+      <p><strong>To my beautiful Brenique,</strong></p>
+
+      <p>
+        It still amazes me how something so simple turned into something so real.
+        We started out just viewing each other’s pages on TikTok —
+        two strangers quietly watching each other from a distance —
+        until I decided to take a chance and message you first.
+      </p>
+
+      <p>
+        Then February 2024 came, and I finally saw you in person for the first time.
+        From that moment, it wasn’t just screens and messages anymore —
+        it was real smiles, real feelings, and a real connection.
+      </p>
+
+      <p>
+        Since then, we’ve grown together, learned each other, and stayed strong.
+        Through everything, you’ve remained someone I don’t just care about,
+        but someone I choose — every single day.
+      </p>
+
+      <p>
+        So this Valentine’s Day, from my heart to yours,
+        I’m asking you…
+        will you be my Valentine?
+      </p>
+
+      <p class="sig">— Yours always, Shamar ❤️</p>
+    </div>
+
+    <div class="buttons">
+      <button class="yes" onclick="yes()">Yes, I’ll be your Valentine 💖</button>
+      <button class="maybe" onclick="maybe()">Ask me nicely 😌</button>
+    </div>
+
+    <p class="note">(P.S. If you tap “Yes,” a sweet reply pops up 💕)</p>
+
+    <div class="footer">
+      <span class="pill">📅 February 14</span>
+      <span class="pill">💗 Made just for Brenique</span>
+      <span class="pill">✨ From Shamar</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modalCard">
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <textarea id="reply" readonly></textarea>
+    <br><br>
+    <button onclick="copy()">Copy reply</button>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+function yes(){
+  openModal(
+    "YES 💖",
+    "You just made his whole heart smile.",
+    "Yes, I’ll be your Valentine ❤️\n\nI choose you too, always.\n\n— Brenique 💕"
+  );
+}
+function maybe(){
+  openModal(
+    "Hmm 😌",
+    "Looks like he has to earn it.",
+    "Okay… I’m listening 😌\n\nAsk me properly.\n\n— Brenique 💖"
+  );
+}
+function openModal(t, txt, reply){
+  document.getElementById("title").innerText = t;
+  document.getElementById("text").innerText = txt;
+  document.getElementById("reply").value = reply;
+  document.getElementById("modal").classList.add("open");
+}
+function closeModal(){
+  document.getElementById("modal").classList.remove("open");
+}
+function copy(){
+  navigator.clipboard.writeText(document.getElementById("reply").value);
+}
+</script>
+
+</body>
+</html>
